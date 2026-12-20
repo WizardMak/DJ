@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>My Party Aux</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --surface: #141824;
+      --surface-2: #1c2233;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f5f9;
+      --muted: #9aa3b8;
+      --accent: #00e5ff;
+      --accent-2: #ff3b7f;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(255, 59, 127, 0.12), transparent 35%),
+                  radial-gradient(circle at top left, rgba(0, 229, 255, 0.12), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    /* Banner */
+    .tip-banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .tip-banner code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+
+    .tip-close {
+      background: transparent;
+      border: none;
+      color: #fde68a;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .tip-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Vibe Pills */
+    .vibes {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .vibes::-webkit-scrollbar { display: none; }
+
+    .vibe-pill {
+      white-space: nowrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .vibe-pill:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .vibe-pill.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(255, 59, 127, 0.18));
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+    }
+
+    /* Player */
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .player-wrap iframe,
+    #yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Now Playing Card */
+    .now-playing {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .np-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .np-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .np-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .np-artist {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .np-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .badge.countdown {
+      color: var(--accent);
+      border-color: rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toggle-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: var(--success);
+      color: #86efac;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s linear;
+    }
+
+    /* Status / Toast */
+    .status-msg {
+      font-size: 0.85rem;
+      color: var(--warning);
+      min-height: 1.2em;
+    }
+
+    /* Controls */
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      padding: 15px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn:hover {
+      background: var(--surface-2);
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, var(--accent), #00a3ff);
+      color: #06101a;
+      border: none;
+      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.28);
+    }
+
+    .ctrl-btn.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Queue */
+    .queue-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .queue-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .queue-item.current {
+      background: rgba(0, 229, 255, 0.1);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+
+    .queue-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .queue-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .queue-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .remove-btn:hover {
+      color: #ff6b8b;
+      background: rgba(255, 59, 127, 0.12);
+    }
+
+    /* Drawer / Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (min-width: 640px) {
+      .drawer-backdrop {
+        align-items: center;
+      }
+      .drawer {
+        border-radius: 20px;
+      }
+    }
+
+    .drawer h2 {
+      font-size: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .drawer-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Dismissible Hosting Tip Banner -->
+    <div class="tip-banner" id="tipBanner">
+      <div>
+        <strong>Tip to avoid YouTube Error 153:</strong> Run this file from a local server using
+        <code>python -m http.server 8000</code> (then open <code>http://localhost:8000/party-aux.html</code>)
+        or host it free on Netlify / GitHub Pages. Opening directly as <code>file:///</code> blocks embedded playback.
+      </div>
+      <button class="tip-close" id="closeTip" aria-label="Dismiss tip">&times;</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <h1>My Party Aux</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" id="openAddDrawer">+ Add YouTube Song</button>
+      </div>
+    </header>
+
+    <!-- Vibe Selector Pills -->
+    <div class="vibes" id="vibeContainer"></div>
+
+    <!-- Single YouTube Player -->
+    <div class="player-wrap">
+      <div id="yt-player"></div>
+    </div>
+
+    <!-- Now Playing Card -->
+    <div class="now-playing">
+      <div class="np-top">
+        <div>
+          <div class="np-label" id="npLabel">Ready to drop</div>
+          <div class="np-title" id="npTitle">Select a vibe and hit Play</div>
+          <div class="np-artist" id="npArtist">Hook-first auto-skip DJ mode</div>
+        </div>
+        <div class="np-badges">
+          <div class="badge countdown" id="countdownBadge">Hook: --s</div>
+          <button class="toggle-btn" id="fullSongToggle" title="Disable auto-skip and play the whole track">
+            Play Full Song: OFF
+          </button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <!-- Mobile-Friendly Controls -->
+    <div class="controls">
+      <button class="ctrl-btn" id="prevBtn" aria-label="Previous track">⏮ Prev</button>
+      <button class="ctrl-btn primary" id="playPauseBtn" aria-label="Play or pause">▶ Play</button>
+      <button class="ctrl-btn" id="nextBtn" aria-label="Skip track">Skip ⏭</button>
+    </div>
+
+    <!-- Queue -->
+    <div class="queue-section">
+      <div class="queue-header">
+        <span id="queueTitle">Up Next</span>
+        <span id="queueCount">0 tracks</span>
+      </div>
+      <div class="queue-list" id="queueList"></div>
+    </div>
+  </div>
+
+  <!-- Add Song Drawer -->
+  <div class="drawer-backdrop" id="addDrawer">
+    <div class="drawer">
+      <h2>
+        Add YouTube Song
+        <button class="tip-close" id="closeDrawer" style="color: var(--muted);">&times;</button>
+      </h2>
+      <div class="field">
+        <label for="songUrl">YouTube URL or Video ID</label>
+        <input id="songUrl" type="text" placeholder="https://www.youtube.com/watch?v=..." />
+      </div>
+      <div class="field">
+        <label for="songTitle">Song Title</label>
+        <input id="songTitle" type="text" placeholder="e.g. Brown Munde" />
+      </div>
+      <div class="field">
+        <label for="songArtist">Artist (optional)</label>
+        <input id="songArtist" type="text" placeholder="e.g. AP Dhillon" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="hookStart">Hook Start (seconds)</label>
+          <input id="hookStart" type="number" min="0" value="35" />
+        </div>
+        <div class="field">
+          <label for="hookDuration">Play For (seconds)</label>
+          <input id="hookDuration" type="number" min="10" max="300" value="45" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="songVibe">Add to Vibe</label>
+        <select id="songVibe">
+          <option value="house_party">Hindi/Punjabi House Party</option>
+          <option value="bollywood">Classic Bollywood Bangers</option>
+          <option value="pregame">Chill Pre-Game</option>
+        </select>
+      </div>
+      <div class="drawer-actions">
+        <button class="btn-ghost" id="cancelAdd">Cancel</button>
+        <button class="ctrl-btn primary" id="saveSongBtn">Save to Aux</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const STORAGE_KEY = "my_party_aux_custom_tracks_v1";
+
+    const VIBES = [
+      { id: "house_party", label: "Hindi/Punjabi House Party" },
+      { id: "bollywood", label: "Classic Bollywood Bangers" },
+      { id: "pregame", label: "Chill Pre-Game" }
+    ];
+
+    const DEFAULT_TRACKS = [
+      // Hindi / Punjabi House Party
+      { id: "VNs_cCtdbPc", title: "Brown Munde", artist: "AP Dhillon", vibe: "house_party", hookStart: 42, hookDuration: 45 },
+      { id: "6MgsHSAcI9k", title: "Excuses", artist: "AP Dhillon", vibe: "house_party", hookStart: 38, hookDuration: 45 },
+      { id: "d2ofxg8pHfQ", title: "Lover", artist: "Diljit Dosanjh", vibe: "house_party", hookStart: 32, hookDuration: 45 },
+      { id: "mZQH8CPQ-wo", title: "With You", artist: "AP Dhillon", vibe: "house_party", hookStart: 30, hookDuration: 45 },
+      { id: "cwmP5M0b1z8", title: "Tauba Tauba", artist: "Karan Aujla", vibe: "house_party", hookStart: 40, hookDuration: 45 },
+
+      // Classic Bollywood Bangers
+      { id: "jADTdg-o8i0", title: "Gallan Goodiyaan", artist: "Dil Dhadakne Do", vibe: "bollywood", hookStart: 48, hookDuration: 45 },
+      { id: "II2EO3Nw4m0", title: "Badtameez Dil", artist: "Yeh Jawaani Hai Deewani", vibe: "bollywood", hookStart: 36, hookDuration: 45 },
+      { id: "1sRaLqtHXQU", title: "Kar Gayi Chull", artist: "Kapoor & Sons", vibe: "bollywood", hookStart: 42, hookDuration: 45 },
+      { id: "k4yXQkG2s1E", title: "Kala Chashma", artist: "Baar Baar Dekho", vibe: "bollywood", hookStart: 34, hookDuration: 45 },
+
+      // Chill Pre-Game
+      { id: "sK7riqg2mr4", title: "Sahiba", artist: "Aditya Rikhari", vibe: "pregame", hookStart: 35, hookDuration: 50 },
+      { id: "xWi8nDUjHGA", title: "Pasoori", artist: "Ali Sethi & Shae Gill", vibe: "pregame", hookStart: 44, hookDuration: 50 },
+      { id: "vGJTaP6anOU", title: "Runaway", artist: "AURORA", vibe: "pregame", hookStart: 38, hookDuration: 50 }
+    ];
+
+    let customTracks = loadCustomTracks();
+    let activeVibe = "house_party";
+    let currentIndex = 0;
+    let playFullSong = false;
+    let player = null;
+    let playerReady = false;
+    let isPlaying = false;
+    let timerId = null;
+
+    function loadCustomTracks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomTracks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customTracks));
+    }
+
+    function getPlaylist() {
+      return [...DEFAULT_TRACKS, ...customTracks].filter(t => t.vibe === activeVibe);
+    }
+
+    function extractYouTubeId(input) {
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      try {
+        const url = new URL(trimmed);
+        if (url.hostname.includes("youtu.be")) {
+          return url.pathname.slice(1).split("/")[0];
+        }
+        if (url.searchParams.get("v")) {
+          return url.searchParams.get("v");
+        }
+        const parts = url.pathname.split("/");
+        const embedIdx = parts.indexOf("embed");
+        if (embedIdx !== -1 && parts[embedIdx + 1]) return parts[embedIdx + 1];
+        const shortsIdx = parts.indexOf("shorts");
+        if (shortsIdx !== -1 && parts[shortsIdx + 1]) return parts[shortsIdx + 1];
+      } catch {}
+      return null;
+    }
+
+    function renderVibes() {
+      const el = document.getElementById("vibeContainer");
+      el.innerHTML = "";
+      VIBES.forEach(v => {
+        const btn = document.createElement("button");
+        btn.className = "vibe-pill" + (v.id === activeVibe ? " active" : "");
+        btn.textContent = v.label;
+        btn.onclick = () => {
+          activeVibe = v.id;
+          currentIndex = 0;
+          renderVibes();
+          renderQueue();
+          loadTrack(0, true);
+        };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderQueue() {
+      const list = getPlaylist();
+      const el = document.getElementById("queueList");
+      document.getElementById("queueCount").textContent = `${list.length} track${list.length === 1 ? "" : "s"}`;
+      el.innerHTML = "";
+
+      list.forEach((track, idx) => {
+        const item = document.createElement("div");
+        item.className = "queue-item" + (idx === currentIndex ? " current" : "");
+        item.onclick = (e) => {
+          if (e.target.closest(".remove-btn")) return;
+          currentIndex = idx;
+          loadTrack(idx, true);
+        };
+
+        const info = document.createElement("div");
+        info.className = "queue-info";
+        const t = document.createElement("div");
+        t.className = "queue-title";
+        t.textContent = track.title;
+        const m = document.createElement("div");
+        m.className = "queue-meta";
+        m.textContent = `${track.artist || "YouTube"} • Hook @ ${track.hookStart}s for ${track.hookDuration}s`;
+        info.appendChild(t);
+        info.appendChild(m);
+        item.appendChild(info);
+
+        if (track.isCustom) {
+          const rm = document.createElement("button");
+          rm.className = "remove-btn";
+          rm.textContent = "Remove";
+          rm.onclick = () => {
+            customTracks = customTracks.filter(c => c.uid !== track.uid);
+            saveCustomTracks();
+            if (currentIndex >= getPlaylist().length) currentIndex = 0;
+            renderQueue();
+          };
+          item.appendChild(rm);
+        }
+
+        el.appendChild(item);
+      });
+    }
+
+    function updateNowPlayingUI(track) {
+      if (!track) return;
+      document.getElementById("npLabel").textContent = playFullSong ? "Full Song Mode" : "Hook-First Auto-Mix";
+      document.getElementById("npTitle").textContent = track.title;
+      document.getElementById("npArtist").textContent = track.artist || "YouTube";
+    }
+
+    function setStatus(msg) {
+      document.getElementById("statusMsg").textContent = msg || "";
+    }
+
+    function updatePlayBtn() {
+      document.getElementById("playPauseBtn").textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+    }
+
+    function onYouTubeIframeAPIReady() {
+      const firstTrack = getPlaylist()[0];
+      player = new YT.Player("yt-player", {
+        videoId: firstTrack ? firstTrack.id : "",
+        playerVars: {
+          autoplay: 0,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          start: firstTrack && !playFullSong ? firstTrack.hookStart : 0
+        },
+        events: {
+          onReady: (e) => {
+            playerReady = true;
+            const iframe = e.target.getIframe();
+            if (iframe) {
+              iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+            }
+            if (firstTrack) updateNowPlayingUI(firstTrack);
+            startMonitor();
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              setStatus("");
+            } else if (e.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+            } else if (e.data === YT.PlayerState.ENDED) {
+              nextTrack();
+            }
+            updatePlayBtn();
+          },
+          onError: (e) => {
+            const code = e.data;
+            if (code === 153) {
+              setStatus("Error 153: Run via http://localhost:8000 (python -m http.server 8000) or HTTPS instead of file:///.");
+            } else {
+              setStatus(`Track unavailable for embedding (code ${code}). Skipping to next...`);
+              setTimeout(() => nextTrack(), 1800);
+            }
+          }
+        }
+      });
+    }
+
+    function loadTrack(idx, autoplay = true) {
+      const list = getPlaylist();
+      if (!list.length) return;
+      currentIndex = (idx + list.length) % list.length;
+      const track = list[currentIndex];
+      updateNowPlayingUI(track);
+      renderQueue();
+      setStatus("");
+
+      if (playerReady && player) {
+        const startSeconds = playFullSong ? 0 : (track.hookStart || 0);
+        if (autoplay) {
+          player.loadVideoById({ videoId: track.id, startSeconds });
+        } else {
+          player.cueVideoById({ videoId: track.id, startSeconds });
+        }
+      }
+    }
+
+    function nextTrack() {
+      loadTrack(currentIndex + 1, true);
+    }
+
+    function prevTrack() {
+      loadTrack(currentIndex - 1, true);
+    }
+
+    function startMonitor() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (!playerReady || !player || typeof player.getCurrentTime !== "function") return;
+        const list = getPlaylist();
+        const track = list[currentIndex];
+        if (!track) return;
+
+        const now = player.getCurrentTime() || 0;
+        const duration = player.getDuration() || 0;
+        const hookStart = track.hookStart || 0;
+        const hookDuration = track.hookDuration || 45;
+        const hookEnd = hookStart + hookDuration;
+
+        const badge = document.getElementById("countdownBadge");
+        const fill = document.getElementById("progressFill");
+
+        if (playFullSong) {
+          badge.textContent = "Full Song";
+          const pct = duration > 0 ? Math.min(100, (now / duration) * 100) : 0;
+          fill.style.width = `${pct}%`;
+        } else {
+          const remaining = Math.max(0, Math.ceil(hookEnd - now));
+          badge.textContent = `Hook: ${remaining}s left`;
+          const elapsed = Math.max(0, now - hookStart);
+          const pct = Math.min(100, (elapsed / hookDuration) * 100);
+          fill.style.width = `${pct}%`;
+
+          if (isPlaying && now >= hookEnd) {
+            nextTrack();
+          }
+        }
+      }, 300);
+    }
+
+    // Event bindings
+    document.getElementById("closeTip").onclick = () => {
+      document.getElementById("tipBanner").style.display = "none";
+    };
+
+    document.getElementById("playPauseBtn").onclick = () => {
+      if (!playerReady || !player) return;
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    };
+
+    document.getElementById("nextBtn").onclick = nextTrack;
+    document.getElementById("prevBtn").onclick = prevTrack;
+
+    document.getElementById("fullSongToggle").onclick = () => {
+      playFullSong = !playFullSong;
+      const btn = document.getElementById("fullSongToggle");
+      btn.classList.toggle("active", playFullSong);
+      btn.textContent = `Play Full Song: ${playFullSong ? "ON" : "OFF"}`;
+      updateNowPlayingUI(getPlaylist()[currentIndex]);
+    };
+
+    // Drawer controls
+    const drawer = document.getElementById("addDrawer");
+    const openDrawer = () => {
+      document.getElementById("songVibe").value = activeVibe;
+      drawer.classList.add("open");
+    };
+    const closeDrawer = () => drawer.classList.remove("open");
+
+    document.getElementById("openAddDrawer").onclick = openDrawer;
+    document.getElementById("closeDrawer").onclick = closeDrawer;
+    document.getElementById("cancelAdd").onclick = closeDrawer;
+    drawer.onclick = (e) => {
+      if (e.target === drawer) closeDrawer();
+    };
+
+    document.getElementById("saveSongBtn").onclick = () => {
+      const urlVal = document.getElementById("songUrl").value;
+      const titleVal = document.getElementById("songTitle").value.trim();
+      const artistVal = document.getElementById("songArtist").value.trim();
+      const hookStart = Math.max(0, parseInt(document.getElementById("hookStart").value, 10) || 0);
+      const hookDuration = Math.max(10, parseInt(document.getElementById("hookDuration").value, 10) || 45);
+      const vibe = document.getElementById("songVibe").value;
+
+      const videoId = extractYouTubeId(urlVal);
+      if (!videoId) {
+        alert("Please paste a valid YouTube link or 11-character Video ID.");
+        return;
+      }
+
+      const newTrack = {
+        uid: "custom_" + Date.now(),
+        id: videoId,
+        title: titleVal || "Custom Track",
+        artist: artistVal || "Added by You",
+        vibe,
+        hookStart,
+        hookDuration,
+        isCustom: true
+      };
+
+      customTracks.push(newTrack);
+      saveCustomTracks();
+
+      document.getElementById("songUrl").value = "";
+      document.getElementById("songTitle").value = "";
+      document.getElementById("songArtist").value = "";
+      closeDrawer();
+
+      activeVibe = vibe;
+      renderVibes();
+      const list = getPlaylist();
+      currentIndex = list.length - 1;
+      renderQueue();
+      loadTrack(currentIndex, true);
+    };
+
+    // Init
+    renderVibes();
+    renderQueue();
+  </script>
+</body>
+</html>
